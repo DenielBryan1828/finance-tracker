@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(29, 209, 161, 0.16), transparent 24%),
+      radial-gradient(circle at 82% 12%, rgba(59, 130, 246, 0.14), transparent 24%),
+      radial-gradient(circle at 88% 82%, rgba(29, 209, 161, 0.12), transparent 22%),
+      #050816;
+  }
+}
+
+@layer utilities {
+  .surface {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .surface-strong {
+    @apply rounded-2xl border border-white/10 bg-slate-950/80 shadow-soft backdrop-blur-xl;
+  }
+
+  .surface-panel {
+    @apply rounded-[28px] border border-white/10 bg-slate-950/85 shadow-soft backdrop-blur-2xl;
+  }
+
+  .surface-glow {
+    @apply relative overflow-hidden;
+  }
+
+  .surface-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 30%);
+    pointer-events: none;
+  }
+}
